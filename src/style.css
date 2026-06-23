@@ -1,0 +1,83 @@
+:root {
+  --bg: #050b14;
+  --bg-elevated: #0b1422;
+  --surface: rgba(9, 15, 26, 0.76);
+  --text: #e5edf7;
+  --muted: #94a3b8;
+  --accent: #f59e0b;
+  --line: rgba(148, 163, 184, 0.14);
+  --line-strong: rgba(245, 158, 11, 0.42);
+  --shadow: 0 28px 80px rgba(0, 0, 0, 0.35);
+  --shadow-soft: 0 18px 40px rgba(0, 0, 0, 0.18);
+  --font-body: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-display: Georgia, 'Times New Roman', 'Songti SC', serif;
+  color: var(--text);
+  font: 16px/1.6 var(--font-body);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background:
+    radial-gradient(circle at top left, rgba(245, 158, 11, 0.12), transparent 24%),
+    radial-gradient(circle at top right, rgba(56, 189, 248, 0.12), transparent 28%),
+    linear-gradient(180deg, #08101b 0%, #050b14 100%);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--text);
+  background: var(--bg);
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(circle at center, black 40%, transparent 100%);
+}
+
+a {
+  color: inherit;
+}
+
+h1,
+h2,
+h3 {
+  color: var(--text);
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+p {
+  margin: 0;
+}
+
+#app {
+  min-height: 100vh;
+}
+
+.scene-host {
+  min-height: clamp(360px, 68vh, 760px);
+}
+
+.scene-host > canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
